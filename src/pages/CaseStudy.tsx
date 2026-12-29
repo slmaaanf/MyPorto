@@ -29,57 +29,33 @@ export default function CaseStudy() {
   const project = projects.find(p => p.slug === slug);
   if (!project) return <><Navbar /><main className="container not-found"><h1>Project not found.</h1><Link to="/">← Back home</Link></main></>;
 
-  const detail = details[project.slug] ?? {
-    problem: project.description,
-    pipeline: ["Problem", "Data", "Preprocessing", "Implementation", "Evaluation"],
-    role: project.role,
-    learnings: "The project strengthened practical problem-solving and engineering skills."
-  };
+  const detail = details[project.slug];
 
   return (
     <>
       <Navbar />
-      <main className="case container">
-        <Link className="back" to="/"><ArrowLeft size={17} /> Back to work</Link>
-        <div className="case-head">
+      <main className="case-fit container">
+        <div>
+          <Link className="back" to="/#work"><ArrowLeft size={17} /> Back to work</Link>
           <p className="eyebrow">{project.category}</p>
           <h1>{project.title}</h1>
-          <p className="case-intro">{project.description}</p>
-          <div className="case-result"><strong>{project.result}</strong><span>{project.resultLabel}</span></div>
+          <p className="muted">{project.description}</p>
+          <p className="case-score"><strong>{project.result}</strong> {project.resultLabel.toLowerCase()}</p>
+          {project.github && <a className="button primary" href={project.github} target="_blank" rel="noreferrer">
+            {project.slug === "visual-speech" ? "Read publication" : project.slug === "birdclef" ? "View on Kaggle" : "View GitHub"} <ArrowUpRight size={17} />
+          </a>}
         </div>
-
-        <img className="case-image" src={`/projects/${project.slug}.svg`} alt={`Illustration for ${project.title}`} />
-
-        <div className="case-section">
-          <div className="section-label">01 / THE PROBLEM</div>
-          <p className="case-text">{detail.problem}</p>
-        </div>
-
-        <div className="case-section">
-          <div className="section-label">02 / PIPELINE</div>
-          <div className="pipeline">
-            {detail.pipeline.map((step, i) => <div key={step}><span>0{i + 1}</span><strong>{step}</strong>{i < detail.pipeline.length - 1 && <b>↓</b>}</div>)}
-          </div>
-        </div>
-
-        <div className="case-section">
-          <div className="section-label">03 / MY ROLE</div>
-          <p className="case-text">{detail.role}</p>
-        </div>
-
-        <div className="case-section">
-          <div className="section-label">04 / STACK</div>
-          <div className="tags large">{project.stack.map(x => <span key={x}>{x}</span>)}</div>
-        </div>
-
-        <div className="case-section">
-          <div className="section-label">05 / WHAT I LEARNED</div>
-          <p className="case-text">{detail.learnings}</p>
-        </div>
-
-        <div className="case-footer">
-          <Link className="button ghost" to="/">← More projects</Link>
-          {project.github && <a className="button primary" href={project.github} target="_blank" rel="noreferrer">{project.slug === "visual-speech" ? "Read publication" : project.slug === "birdclef" ? "View on Kaggle" : "View GitHub"} <ArrowUpRight size={17} /></a>}
+        <div className="case-side">
+          <img src={`/projects/${project.slug}.svg`} alt="" />
+          <h2>My role</h2>
+          <p>{detail?.role ?? project.role}</p>
+          {detail && <>
+            <h2>Pipeline</h2>
+            <p>{detail.pipeline.join(" → ")}</p>
+            <h2>What I learned</h2>
+            <p>{detail.learnings}</p>
+          </>}
+          <div className="tags">{project.stack.map(x => <span key={x}>{x}</span>)}</div>
         </div>
       </main>
     </>
