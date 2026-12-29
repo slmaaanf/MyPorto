@@ -77,7 +77,7 @@ export default function CaseStudy() {
 
         <div className="case-footer">
           <Link className="button ghost" to="/">← More projects</Link>
-          {project.github && <a className="button primary" href={project.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={17} /></a>}
+          {project.github && <a className="button primary" href={project.github} target="_blank" rel="noreferrer">{project.slug === "visual-speech" ? "Read publication" : project.slug === "birdclef" ? "View on Kaggle" : "View GitHub"} <ArrowUpRight size={17} /></a>}
         </div>
       </main>
     </>

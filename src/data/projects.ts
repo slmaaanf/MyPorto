@@ -29,6 +29,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "mental-health",
+    github: "https://github.com/slmaaanf/mental-health-DL",
     number: "01",
     category: "MACHINE LEARNING · TIME SERIES",
     title: "Mental Health Predictive Analysis",
@@ -78,6 +79,7 @@ export const projects: Project[] = [
 
   {
     slug: "visual-speech",
+    github: "https://journal.eng.unila.ac.id/index.php/jitet/article/view/10178",
     number: "02",
     category: "COMPUTER VISION · DEEP LEARNING",
     title: "Indonesian Visual Speech Recognition",
@@ -120,11 +122,12 @@ export const projects: Project[] = [
     ],
 
     outcome:
-      "The hybrid architecture achieved 95.49% accuracy on the evaluated dataset.",
+      "Trained on about 14,000 video samples, the model achieved 95.49% accuracy and an 11.18% Word Error Rate. The work is published in Jurnal Informatika dan Teknik Elektro Terapan (2026).",
   },
 
   {
     slug: "birdclef",
+    github: "https://www.kaggle.com/code/salmanurfauziah/challenge",
     number: "03",
     category: "AUDIO CLASSIFICATION · DEEP LEARNING",
     title: "BirdCLEF 2026",
@@ -173,6 +176,7 @@ export const projects: Project[] = [
 
   {
     slug: "hand-gesture",
+    github: "https://github.com/slmaaanf/Gunting-kertas-batu",
     number: "04",
     category: "COMPUTER VISION",
     title: "Hand Gesture Recognition",
@@ -217,6 +221,7 @@ export const projects: Project[] = [
 
   {
     slug: "recommendation",
+    github: "https://github.com/slmaaanf/Machine-Learning-Terapan/blob/main/rekomendasi_buku.ipynb",
     number: "05",
     category: "MACHINE LEARNING",
     title: "Book Recommendation System",
@@ -282,7 +287,7 @@ export const projects: Project[] = [
       "A multi-role web application for managing article content through an agile development workflow.",
 
     role:
-      "Software development within a 13-member agile team, including implementation, integration, and testing.",
+      "Project manager of a 13-member agile team, overseeing delivery and system testing.",
 
     focus:
       "Web application engineering",
