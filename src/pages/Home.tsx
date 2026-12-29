@@ -20,6 +20,8 @@ function Logo({ file, initials }: { file: string; initials: string }) {
   );
 }
 
+const stack = [['python', 'Python'], ['pandas', 'Pandas'], ['numpy', 'NumPy'], ['scikitlearn', 'Scikit-Learn'], ['pytorch', 'PyTorch'], ['opencv', 'OpenCV'], ['laravel', 'Laravel'], ['react', 'React'], ['typescript', 'TypeScript'], ['mysql', 'MySQL'], ['git', 'Git'], ['gitlab', 'GitLab'], ['googlecloud', 'Google Cloud']];
+
 const organizations = [
   { stat: "80", label: "contributors", role: "Tech Community Builder", name: "Dicoding Indonesia", period: "Aug 2025 – Jan 2026", text: "Led the community and organized front-end study groups for beginners." },
   { stat: "25%", label: "more engagement", role: "Public Relations", name: "Informatics Engineering Student Association", period: "Dec 2023 – Dec 2024", text: "Ran networking events with 10+ universities and 150+ participants." },
@@ -176,11 +178,23 @@ export default function Home() {
             </div>
 
             <span className="section-count">
-              04 ROLES
+              05 EXPERIENCES
             </span>
           </div>
 
           <div className="timeline">
+
+            <article className="timeline-item">
+              <div className="timeline-date">
+                <Logo file="apple" initials="AD" />
+                2027
+              </div>
+              <div className="timeline-content">
+                <p className="eyebrow">Coming soon</p>
+                <h3>Apple Developer Academy</h3>
+                <p className="muted">Cohort 2027.</p>
+              </div>
+            </article>
 
             <article className="timeline-item">
               <div className="timeline-date">
@@ -456,6 +470,7 @@ export default function Home() {
               </div>
 
               <div className="award-content">
+                <img className="award-logo" src="/logos/google.png" alt="" />
                 <p className="eyebrow">
                   GOOGLE INDONESIA
                 </p>
@@ -482,6 +497,7 @@ export default function Home() {
               </div>
 
               <div className="award-content">
+                <img className="award-logo" src="/logos/compfest.png" alt="" />
                 <p className="eyebrow">
                   COMPFEST · UNIVERSITAS INDONESIA
                 </p>
@@ -508,6 +524,7 @@ export default function Home() {
               </div>
 
               <div className="award-content">
+                <img className="award-logo" src="/logos/gammafest.png" alt="" />
                 <p className="eyebrow">
                   GAMMAFEST · IPB
                 </p>
@@ -572,48 +589,13 @@ export default function Home() {
             STACK
           </div>
 
-          <div className="skills-grid">
-            <div>
-              <span>DATA</span>
-              <p>
-                Python · SQL · Pandas · NumPy
-              </p>
-            </div>
-
-            <div>
-              <span>MACHINE LEARNING</span>
-              <p>
-                Scikit-Learn · XGBoost · Random Forest
-              </p>
-            </div>
-
-            <div>
-              <span>DEEP LEARNING</span>
-              <p>
-                PyTorch · CNN · RNN · LSTM · GRU
-              </p>
-            </div>
-
-            <div>
-              <span>SOFTWARE</span>
-              <p>
-                Laravel · React · TypeScript · MySQL · REST API
-              </p>
-            </div>
-
-            <div>
-              <span>ENGINEERING</span>
-              <p>
-                Git · GitLab · CI/CD · Testing · Agile
-              </p>
-            </div>
-
-            <div>
-              <span>OTHER</span>
-              <p>
-                OpenCV · Librosa · Power BI · GCP
-              </p>
-            </div>
+          <div className="stack-grid">
+            {stack.map(([file, name]) => (
+              <div key={file}>
+                <img src={`/stack/${file}.svg`} alt="" />
+                <span>{name}</span>
+              </div>
+            ))}
           </div>
         </section>
 
