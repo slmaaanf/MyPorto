@@ -1027,3 +1027,16 @@ a { color: inherit; text-decoration: none; }
 .stack-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; margin-top:20px; }
 .stack-grid div { display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px 8px; background:var(--white); border:1px solid var(--line); border-radius:12px; font-size:13px; }
 .stack-grid img { width:40px; height:40px; object-fit:contain; }
+
+/* Awards: tiga kartu dengan logo di atas */
+.awards-list { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; border-top:0; }
+.award-row, .award-row:hover { display:flex; flex-direction:column; gap:14px; padding:18px; background:var(--white); border:1px solid var(--line); border-radius:16px; }
+.award-row:hover { border-color:var(--accent); transform:translateY(-4px); }
+.award-content { order:-1; flex:1; }
+.award-logo { width:100%; height:150px; object-fit:contain; margin:0 0 20px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+.award-logo[src*="compfest"] { background:#000; }
+.award-content h3 { font-size:22px; }
+.award-content .muted { font-size:14px; }
+.award-year { order:1; }
+.award-mark { order:2; align-self:flex-start; justify-self:start; }
+@media (max-width:900px) { .awards-list { grid-template-columns:1fr; } }
