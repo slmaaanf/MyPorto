@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -9,6 +10,22 @@ import {
 import Navbar from "../components/Navbar";
 import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
+
+function Logo({ file, initials }: { file: string; initials: string }) {
+  const [missing, setMissing] = useState(false);
+  return missing ? (
+    <span className="logo">{initials}</span>
+  ) : (
+    <img className="logo" src={`/logos/${file}.png`} alt="" onError={() => setMissing(true)} />
+  );
+}
+
+const organizations = [
+  { stat: "80", label: "contributors", role: "Tech Community Builder", name: "Dicoding Indonesia", period: "Aug 2025 – Jan 2026", text: "Led the community and organized front-end study groups for beginners." },
+  { stat: "25%", label: "more engagement", role: "Public Relations", name: "Informatics Engineering Student Association", period: "Dec 2023 – Dec 2024", text: "Ran networking events with 10+ universities and 150+ participants." },
+  { stat: "Jan–Sep", label: "2025", role: "Treasurer", name: "Informatics Engineering Student Association", period: "Jan 2025 – Sep 2025", text: "Managed financial reports and transparent bookkeeping." },
+  { stat: "Policy", label: "advocacy", role: "Staff, Studies and Advocacy", name: "BEM Faculty of Science and Technology", period: "Nov 2023 – Sep 2024", text: "Analyzed student issues and supported academic tracking." },
+];
 
 export default function Home() {
 
@@ -167,6 +184,7 @@ export default function Home() {
 
             <article className="timeline-item">
               <div className="timeline-date">
+                <Logo file="cimory" initials="CM" />
                 AUG 2026 — PRESENT
               </div>
 
@@ -228,6 +246,7 @@ export default function Home() {
 
             <article className="timeline-item">
               <div className="timeline-date">
+                <Logo file="ums" initials="UM" />
                 JAN 2024 — JUL 2026
               </div>
 
@@ -279,6 +298,7 @@ export default function Home() {
 
             <article className="timeline-item">
               <div className="timeline-date">
+                <Logo file="telkom" initials="TL" />
                 MAY 2025 — JUL 2025
               </div>
 
@@ -325,6 +345,7 @@ export default function Home() {
 
             <article className="timeline-item">
               <div className="timeline-date">
+                <Logo file="bangkit" initials="BA" />
                 SEP 2024 — JAN 2025
               </div>
 
@@ -393,140 +414,15 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="organization-list">
-
-            <article className="organization-row">
-              <div className="organization-index">
-                01
-              </div>
-
-              <div className="organization-main">
-                <p className="eyebrow">
-                  TECH COMMUNITY BUILDER
-                </p>
-
-                <h3>
-                  Dicoding Indonesia
-                </h3>
-
-                <p className="muted">
-                  Aug 2025 — Jan 2026 · Sukabumi
-                </p>
-              </div>
-
-              <div className="organization-description">
-                <p>
-                  Led and managed a community of 80 contributors from
-                  different academic backgrounds, focusing on collaboration,
-                  digital literacy, and technology adoption.
-                </p>
-
-                <p>
-                  Organized structured learning paths and study groups
-                  focused on foundational Front-End Development.
-                </p>
-              </div>
-            </article>
-
-
-            <article className="organization-row">
-              <div className="organization-index">
-                02
-              </div>
-
-              <div className="organization-main">
-                <p className="eyebrow">
-                  TREASURER
-                </p>
-
-                <h3>
-                  Informatics Engineering Student Association
-                </h3>
-
-                <p className="muted">
-                  Jan 2025 — Sep 2025 · Sukabumi
-                </p>
-              </div>
-
-              <div className="organization-description">
-                <p>
-                  Managed financial reports, monitored fund usage, and
-                  maintained structured bookkeeping systems.
-                </p>
-
-                <p>
-                  Improved transparency and accuracy in organizational
-                  financial tracking.
-                </p>
-              </div>
-            </article>
-
-
-            <article className="organization-row">
-              <div className="organization-index">
-                03
-              </div>
-
-              <div className="organization-main">
-                <p className="eyebrow">
-                  PUBLIC RELATIONS
-                </p>
-
-                <h3>
-                  Informatics Engineering Student Association
-                </h3>
-
-                <p className="muted">
-                  Dec 2023 — Dec 2024 · Sukabumi
-                </p>
-              </div>
-
-              <div className="organization-description">
-                <p>
-                  Increased member engagement by 25% through structured
-                  communication strategies.
-                </p>
-
-                <p>
-                  Collaborated with more than 10 external universities to
-                  organize networking events reaching over 150 participants.
-                </p>
-              </div>
-            </article>
-
-
-            <article className="organization-row">
-              <div className="organization-index">
-                04
-              </div>
-
-              <div className="organization-main">
-                <p className="eyebrow">
-                  STAFF · STUDIES & ADVOCACY
-                </p>
-
-                <h3>
-                  BEM Faculty of Science and Technology
-                </h3>
-
-                <p className="muted">
-                  Nov 2023 — Sep 2024 · Sukabumi
-                </p>
-              </div>
-
-              <div className="organization-description">
-                <p>
-                  Conducted student issue analysis and produced reports
-                  supporting policy advocacy.
-                </p>
-
-                <p>
-                  Provided academic support and maintained data tracking
-                  to help monitor student performance.
-                </p>
-              </div>
-            </article>
-
+          <div className="org-grid">
+            {organizations.map((o) => (
+              <article className="org-card" key={o.role}>
+                <p className="org-stat"><strong>{o.stat}</strong> {o.label}</p>
+                <h3>{o.role}</h3>
+                <p className="org-name">{o.name}, {o.period}</p>
+                <p className="muted">{o.text}</p>
+              </article>
+            ))}
           </div>
         </section>
 

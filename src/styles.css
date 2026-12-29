@@ -1005,3 +1005,19 @@ a { color: inherit; text-decoration: none; }
 .case-image { max-width:420px; }
 .pub-title { font-size:20px; max-width:70ch; }
 @media (max-width:900px) { .mini-grid { grid-template-columns:1fr; } }
+
+.case-fit { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; min-height:calc(100svh - 92px); padding-top:24px; padding-bottom:24px; }
+.case-fit h1 { font-size:clamp(32px,4vw,52px); line-height:1.05; margin:10px 0 16px; }
+.case-fit .back { display:inline-flex; margin-bottom:24px; }
+.case-score strong { font-size:36px; margin-right:8px; }
+.case-side img { display:block; width:100%; max-width:260px; border-radius:12px; }
+.case-side h2 { font-size:14px; letter-spacing:0; margin:14px 0 4px; }
+.case-side p { font-size:14px; line-height:1.5; margin:0 0 8px; }
+.logo { display:flex; align-items:center; justify-content:center; width:72px; height:72px; margin-top:14px; padding:8px; object-fit:contain; background:var(--white); border:1px solid var(--line); border-radius:14px; font-size:18px; font-weight:700; color:var(--accent); }
+.org-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.org-card { padding:24px; background:var(--white); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:14px; }
+.org-stat { margin:0 0 18px; color:var(--accent); }
+.org-stat strong { font-size:38px; margin-right:6px; }
+.org-card h3 { margin:0 0 4px; font-size:20px; }
+.org-name { font-size:12px; margin:0 0 10px; }
+@media (max-width:800px) { .case-fit, .org-grid { grid-template-columns:1fr; } }
