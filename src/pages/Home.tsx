@@ -10,24 +10,6 @@ import Navbar from "../components/Navbar";
 import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
 
-const principles = [
-  [
-    "01",
-    "Start with the problem",
-    "Understand the workflow, data, and success criteria before choosing a model or implementation.",
-  ],
-  [
-    "02",
-    "Make complexity visible",
-    "Break large systems into clear interfaces, stages, and measurable checkpoints.",
-  ],
-  [
-    "03",
-    "Ship, then learn",
-    "Use testing, evaluation, and feedback to turn experiments into dependable software.",
-  ],
-];
-
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const other = projects.filter((p) => !p.featured);
@@ -44,7 +26,7 @@ export default function Home() {
         <section className="hero container">
           <div className="hero-kicker">
             <span className="status-dot" />
-            JUNIOR DATA ENGINEER · ML · SOFTWARE
+            SOFTWARE ENGINEER · MACHINE LEARNING
           </div>
 
           <h1>
@@ -54,8 +36,8 @@ export default function Home() {
           </h1>
 
           <p className="hero-copy">
-            I build data-driven systems, machine learning models, and reliable
-            software — from experiments and pipelines to production workflows.
+            I build full-stack web applications and machine learning models,
+            from research experiments to production workflows.
           </p>
 
           <div className="hero-actions">
@@ -103,7 +85,7 @@ export default function Home() {
 
         <section className="section current container">
           <div className="section-label">
-            01 / CURRENTLY BUILDING
+            CURRENTLY BUILDING
           </div>
 
           <div className="current-grid">
@@ -119,10 +101,10 @@ export default function Home() {
 
             <div>
               <p className="muted">
-                Building an internal enterprise production workflow application
-                spanning raw-material preparation through Finish Good, with
-                multi-stage execution, approvals, revoke/re-submit flows,
-                group-based queues, and traceability.
+                Developing KORE, a production workflow application from
+                raw-material preparation to Finished Goods, with multi-stage
+                approvals and traceability. About 85% complete: now in testing,
+                bug fixing, UI refinement, and UAT preparation.
               </p>
 
               <div className="tags large">
@@ -148,9 +130,6 @@ export default function Home() {
         <section id="work" className="section container">
           <div className="section-heading">
             <div>
-              <div className="section-label">
-                02 / SELECTED WORK
-              </div>
 
               <h2>
                 Projects with a measurable result.
@@ -180,9 +159,6 @@ export default function Home() {
         <section id="experience" className="section container">
           <div className="section-heading">
             <div>
-              <div className="section-label">
-                03 / EXPERIENCE
-              </div>
 
               <h2>
                 Experience building real systems.
@@ -413,9 +389,6 @@ export default function Home() {
         >
           <div className="section-heading">
             <div>
-              <div className="section-label">
-                04 / ORGANIZATIONS
-              </div>
 
               <h2>
                 Building communities beyond the classroom.
@@ -575,9 +548,6 @@ export default function Home() {
         >
           <div className="section-heading">
             <div>
-              <div className="section-label">
-                05 / ACHIEVEMENTS
-              </div>
 
               <h2>
                 Recognition, competitions, and milestones.
@@ -674,125 +644,12 @@ export default function Home() {
 
 
         {/* =====================================================
-            ENGINEERING
-        ====================================================== */}
-
-        <section
-          id="engineering"
-          className="section container"
-        >
-          <div className="section-label">
-            06 / ENGINEERING
-          </div>
-
-          <div className="engineering">
-            <div>
-              <p className="eyebrow">
-                PRODUCTION WORKFLOW ARCHITECTURE
-              </p>
-
-              <h2>
-                From interface to database.
-              </h2>
-
-              <p className="muted">
-                My software work covers database migrations, backend models,
-                workflow services, REST APIs, role-aware interfaces,
-                integration testing, and UAT.
-              </p>
-
-              <div className="engineering-points">
-                <span>
-                  01&nbsp; Clear state transitions
-                </span>
-
-                <span>
-                  02&nbsp; Role-aware interfaces
-                </span>
-
-                <span>
-                  03&nbsp; Traceable data flow
-                </span>
-              </div>
-            </div>
-
-            <div className="architecture">
-              <div>
-                <small>01</small>
-                React + TypeScript
-              </div>
-
-              <span>↓</span>
-
-              <div>
-                <small>02</small>
-                REST API
-              </div>
-
-              <span>↓</span>
-
-              <div>
-                <small>03</small>
-                Laravel
-              </div>
-
-              <span>↓</span>
-
-              <div>
-                <small>04</small>
-                MySQL
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* =====================================================
-            HOW I WORK
-        ====================================================== */}
-
-        <section
-          className="section principles-section container"
-        >
-          <div className="section-heading">
-            <div>
-              <div className="section-label">
-                07 / HOW I WORK
-              </div>
-
-              <h2>
-                Simple principles behind the work.
-              </h2>
-            </div>
-          </div>
-
-          <div className="principles-grid">
-            {principles.map(([number, title, text]) => (
-              <article
-                className="principle"
-                key={number}
-              >
-                <span>{number}</span>
-
-                <h3>{title}</h3>
-
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-
-        {/* =====================================================
             MORE EXPERIMENTS
         ====================================================== */}
 
         <section className="section container">
           <div className="section-heading">
             <div>
-              <div className="section-label">
-                08 / MORE EXPERIMENTS
-              </div>
 
               <h2>
                 Smaller builds, same curiosity.
@@ -824,7 +681,7 @@ export default function Home() {
           className="section container"
         >
           <div className="section-label">
-            09 / ABOUT
+            ABOUT
           </div>
 
           <div className="about-grid">
@@ -836,43 +693,9 @@ export default function Home() {
 
             <div>
               <p className="about-text">
-                I’m Salma Nurfauziah, an Informatics Engineering graduate
-                interested in Data Engineering, Machine Learning, and Software
-                Engineering. I enjoy turning raw data, complex workflows, and
-                technical problems into practical systems.
+                I’m Salma, an Informatics Engineering graduate working across
+                software engineering and machine learning.
               </p>
-
-              <div className="recognition">
-                <div>
-                  <span>2025</span>
-                  <strong>
-                    Google Student Ambassador
-                  </strong>
-                  <small>
-                    Google Indonesia
-                  </small>
-                </div>
-
-                <div>
-                  <span>2025</span>
-                  <strong>
-                    Top 9 Finalist — CompFest
-                  </strong>
-                  <small>
-                    Universitas Indonesia
-                  </small>
-                </div>
-
-                <div>
-                  <span>2025</span>
-                  <strong>
-                    GammaFest
-                  </strong>
-                  <small>
-                    National Data Science Competition
-                  </small>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -886,7 +709,7 @@ export default function Home() {
           className="section container skills-section"
         >
           <div className="section-label">
-            10 / STACK
+            STACK
           </div>
 
           <div className="skills-grid">
@@ -944,9 +767,6 @@ export default function Home() {
           className="contact section"
         >
           <div className="container contact-inner">
-            <div className="section-label">
-              11 / CONTACT
-            </div>
 
             <h2>
               Have a problem worth building?
