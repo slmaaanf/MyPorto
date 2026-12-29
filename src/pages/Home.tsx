@@ -11,8 +11,6 @@ import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
 
 export default function Home() {
-  const featured = projects.filter((p) => p.featured);
-  const other = projects.filter((p) => !p.featured);
 
   return (
     <div>
@@ -123,34 +121,29 @@ export default function Home() {
         </section>
 
 
-        {/* =====================================================
-            SELECTED WORK
-        ====================================================== */}
-
-        <section id="work" className="section container">
-          <div className="section-heading">
-            <div>
-
-              <h2>
-                Projects with a measurable result.
-              </h2>
-            </div>
-
-            <span className="section-count">
-              {featured.length.toString().padStart(2, "0")} FEATURED
-            </span>
-          </div>
-
-          <div className="featured-grid">
-            {featured.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-              />
+        {/* PROJECTS */}
+        <section id="work" className="fit container">
+          <h2>Projects</h2>
+          <div className="mini-grid">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </section>
 
+        {/* PUBLICATION */}
+        <section id="publication" className="section container">
+          <h2>Journal publication</h2>
+          <p className="pub-title" lang="id">
+            Implementasi Deep Learning Hybrid ResNet50V2-BiGRU pada Aplikasi Web
+            Visual Speech Recognition bagi Komunitas Tuli
+          </p>
+          <p className="muted">Jurnal Informatika dan Teknik Elektro Terapan, August 2026</p>
+          <a className="button ghost" target="_blank" rel="noreferrer"
+            href="https://journal.eng.unila.ac.id/index.php/jitet/article/view/10178">
+            Read the article
+          </a>
+        </section>
 
         {/* =====================================================
             EXPERIENCE
@@ -639,35 +632,6 @@ export default function Home() {
               </div>
             </article>
 
-          </div>
-        </section>
-
-
-        {/* =====================================================
-            MORE EXPERIMENTS
-        ====================================================== */}
-
-        <section className="section container">
-          <div className="section-heading">
-            <div>
-
-              <h2>
-                Smaller builds, same curiosity.
-              </h2>
-            </div>
-
-            <span className="section-count">
-              {other.length.toString().padStart(2, "0")} PROJECTS
-            </span>
-          </div>
-
-          <div className="other-grid">
-            {other.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-              />
-            ))}
           </div>
         </section>
 

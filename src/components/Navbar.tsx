@@ -6,6 +6,7 @@ export default function Navbar() {
 
   const links = [
   ["Work", "/#work"],
+  ["Publication", "/#publication"],
   ["Experience", "/#experience"],
   ["Organizations", "/#organizations"],
   ["Achievements", "/#achievements"],

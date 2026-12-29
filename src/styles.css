@@ -992,3 +992,16 @@ a { color: inherit; text-decoration: none; }
 .project-card .project-content { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:22px; }
 .project-card h3 { font-size:24px; }
 .case-image { display:block; width:100%; aspect-ratio:8/5; border-radius:14px; margin-bottom:40px; }
+
+.fit { min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-top:80px; padding-bottom:24px; scroll-margin-top:0; }
+.fit h2 { font-size:32px; margin:0 0 20px; }
+.mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.mini-card { display:flex; gap:14px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--white); }
+.mini-card:hover, .mini-card:focus-visible { border-color:var(--accent); }
+.mini-card img { width:88px; height:66px; object-fit:cover; border-radius:8px; flex:none; }
+.mini-card h3 { font-size:15px; line-height:1.3; margin:0 0 4px; }
+.mini-card p { font-size:12px; margin:2px 0; }
+.mini-stack { color:var(--muted); }
+.case-image { max-width:420px; }
+.pub-title { font-size:20px; max-width:70ch; }
+@media (max-width:900px) { .mini-grid { grid-template-columns:1fr; } }

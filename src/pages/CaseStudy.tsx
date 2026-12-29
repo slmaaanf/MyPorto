@@ -32,7 +32,7 @@ export default function CaseStudy() {
   const detail = details[project.slug] ?? {
     problem: project.description,
     pipeline: ["Problem", "Data", "Preprocessing", "Implementation", "Evaluation"],
-    role: "Designed and implemented the project workflow, experimentation, and evaluation.",
+    role: project.role,
     learnings: "The project strengthened practical problem-solving and engineering skills."
   };
 
