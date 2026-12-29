@@ -48,6 +48,8 @@ export default function CaseStudy() {
           <div className="case-result"><strong>{project.result}</strong><span>{project.resultLabel}</span></div>
         </div>
 
+        <img className="case-image" src={`/projects/${project.slug}.svg`} alt={`Illustration for ${project.title}`} />
+
         <div className="case-section">
           <div className="section-label">01 / THE PROBLEM</div>
           <p className="case-text">{detail.problem}</p>

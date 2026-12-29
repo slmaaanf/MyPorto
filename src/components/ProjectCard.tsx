@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 
@@ -9,30 +8,12 @@ export default function ProjectCard({ project }: { project: Project }) {
       to={`/projects/${project.slug}`}
       aria-label={`View case study: ${project.title}`}
     >
-      <div className={`project-visual project-${project.number}`}>
-        <div className="project-visual-top">
-          <span>{project.number}</span>
-          <span>{project.category.split(" · ")[0]}</span>
-        </div>
-
-        <div className="visual-system" aria-hidden="true">
-          <span className="system-circle circle-one" />
-          <span className="system-circle circle-two" />
-          <span className="system-circle circle-three" />
-
-          <span className="system-line line-one" />
-          <span className="system-line line-two" />
-          <span className="system-line line-three" />
-
-          <span className="system-node node-one" />
-          <span className="system-node node-two" />
-          <span className="system-node node-three" />
-        </div>
-
-        <div className="project-arrow">
-          <ArrowUpRight size={18} />
-        </div>
-      </div>
+      <img
+        className="project-image"
+        src={`/projects/${project.slug}.svg`}
+        alt=""
+        loading="lazy"
+      />
 
       <div className="project-content">
         <div>
